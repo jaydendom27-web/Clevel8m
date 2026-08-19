@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "zero-offset box-shadow glow (#4fe3a0)",
+        "createdAt": "2026-08-19T12:18:08.964Z",
+        "reason": "Claude: 이 교안의 설계 개념이 '신호'로, 발광은 곧 '작동한다'는 의미입니다. 진행선·라이브 점·작동 막대 4곳에만 쓰였고 장식 목적의 사용은 없습니다."
+      }
+    ]
+  }
+}
