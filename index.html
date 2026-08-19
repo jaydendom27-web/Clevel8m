@@ -3,373 +3,969 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>6월에 만든 영어 학습기, 실제로 어디까지 작동할까?</title>
+<title>6월에 지은 건물, 지금 입주할 수 있습니까?</title>
+<meta name="description" content="바이브코딩 결과물을 건물 짓는 과정에 비유해 살펴보는 경영층 교안">
 <style>
-:root{--paper:#f1f2f0;--ink:#101318;--muted:#6f7882;--line:#cfd3d6;--dark:#11161c;--white:#f7f8f9;--teal:#15998c;--soft:#dce9e6;--amber:#bf7d16;--red:#a94a45;--green:#137d70}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#15191e;color:var(--ink);font-family:"Pretendard Variable","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;letter-spacing:-.025em}
-.deck{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;transform:translate(-50%,-50%);background:var(--paper);overflow:hidden}
-.slide{position:absolute;inset:0;padding:78px 108px 66px;display:grid;grid-template-rows:auto 1fr auto;opacity:0;visibility:hidden;transform:translateX(26px);transition:opacity .24s ease,transform .24s ease;background:var(--paper)}
-.slide.active{opacity:1;visibility:visible;transform:none}.slide.dark{background:var(--dark);color:var(--white)}
-.head{display:flex;align-items:center;justify-content:space-between;font-size:24px;font-weight:760;color:var(--muted)}.dark .head{color:#8e98a4}
-.kicker{display:flex;align-items:center;gap:14px}.kicker:before{content:"";width:30px;height:4px;background:var(--teal)}.page{font-variant-numeric:tabular-nums}.content{align-self:center;width:100%}
-h1,h2,h3,p{margin:0}h1{font-size:94px;line-height:1.04;letter-spacing:-.065em}h2{font-size:74px;line-height:1.09;letter-spacing:-.052em}h3{font-size:40px;line-height:1.2;letter-spacing:-.04em}
-.muted{color:var(--muted)}.dark .muted{color:#8f99a5}.teal{color:var(--teal)}
-.sub{margin-top:26px;font-size:31px;line-height:1.45;color:#424a54;font-weight:560}.dark .sub{color:#bec6cf}
-.foot{display:flex;justify-content:space-between;align-items:flex-end;font-size:22px;color:var(--muted)}.dark .foot{color:#808b98}.brand{font-weight:820;color:var(--ink)}.dark .brand{color:var(--white)}
-/* build reveal */
-.b{opacity:0;transform:translateY(12px);transition:opacity .26s ease,transform .26s ease}.b.on{opacity:1;transform:none}
-/* 01 cover */
-.cover{display:grid;grid-template-columns:1.35fr .65fr;gap:90px;align-items:center}.cover h1{max-width:1200px}
-.cover-visual{height:560px;border-left:2px solid var(--line);padding-left:65px;display:flex;flex-direction:column;justify-content:center;gap:18px}
-.cover-visual .line{display:grid;grid-template-columns:90px 1fr;align-items:center;min-height:112px;border-bottom:1px solid var(--line);font-size:28px;font-weight:780}
-.cover-visual .line b{font-size:20px;color:var(--teal);letter-spacing:.05em}
-.cover-visual .line:last-child{background:var(--soft);border:2px solid var(--teal);padding:0 22px;margin-left:-22px}
-/* 02 june prompt */
-.june{display:grid;grid-template-columns:.82fr 1.18fr;gap:72px;align-items:center}
-.prompt{background:#fff;border-top:7px solid var(--teal);padding:34px 42px 30px;box-shadow:0 12px 30px rgba(14,19,24,.08)}
-.prompt .label{font-size:20px;font-weight:850;color:var(--teal);letter-spacing:.04em}
-.prompt blockquote{margin:22px 0 0;font-size:27px;line-height:1.55;font-weight:620}
-.prompt mark{background:var(--soft);color:var(--ink);padding:2px 5px}
-.requirements{display:grid;grid-template-columns:1fr 1fr;margin-top:24px;border-top:1px solid var(--line)}
-.requirements span{font-size:23px;font-weight:760;padding:17px 8px;border-bottom:1px solid var(--line)}
-.requirements span:nth-child(odd){border-right:1px solid var(--line)}
-/* 03 demo */
-.tutor-layout{display:grid;grid-template-columns:1.28fr .72fr;gap:48px;align-items:stretch}
-.browser{height:690px;background:#fff;border:1px solid #bcc2c7;box-shadow:0 14px 34px rgba(12,18,24,.12);display:grid;grid-template-rows:48px 1fr;overflow:hidden}
-.browserbar{display:flex;align-items:center;gap:11px;padding:0 16px;background:#e3e6e8;border-bottom:1px solid #c2c7cb}
-.dot{width:12px;height:12px;border-radius:50%;background:#aab1b7}
-.browserbar .url{margin-left:8px;background:#fff;border:1px solid #c8cdd1;padding:7px 16px;font-size:17px;color:#59626c;flex:1}
-.framewrap{position:relative;background:#fff;overflow:hidden}
-.framewrap iframe{width:100%;height:100%;border:0;background:#fff;display:block}
-.framefall{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:52px 56px;background:#fff}
-.framewrap.failed .framefall{display:flex}.framewrap.failed iframe{visibility:hidden}
-.framefall .tag{font-size:19px;font-weight:850;color:var(--amber);letter-spacing:.03em}
-.framefall h3{margin-top:20px;font-size:38px;line-height:1.22}
-.framefall ul{list-style:none;padding:0;margin:30px 0 0}
-.framefall li{font-size:25px;line-height:1.45;margin:15px 0;padding-left:24px;position:relative;color:#3c444e}
-.framefall li:before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--teal)}
-.framefall .url-text{margin-top:32px;font-size:24px;font-weight:820;color:var(--teal);word-break:break-all}
-.actual-note{display:flex;flex-direction:column;justify-content:center;border-top:2px solid var(--line);border-bottom:2px solid var(--line);padding:34px 0}
-.actual-note h3{font-size:47px}.actual-note ul{list-style:none;padding:0;margin:30px 0 0}
-.actual-note li{font-size:26px;line-height:1.45;margin:16px 0;padding-left:25px;position:relative}
-.actual-note li:before{content:"";position:absolute;left:0;top:.65em;width:8px;height:8px;background:var(--teal)}
-.open-link{display:inline-block;margin-top:28px;color:var(--teal);font-size:24px;font-weight:850;text-decoration:none}.open-link:hover{text-decoration:underline}
-/* 04 check */
-.verdict{margin-top:8px;padding:24px 30px;background:var(--soft);border-left:7px solid var(--teal);font-size:31px;font-weight:780;line-height:1.4}
-.check-table{margin-top:30px;border-top:3px solid var(--ink)}
-.check-row{display:grid;grid-template-columns:320px 1fr 170px;align-items:center;min-height:73px;border-bottom:1px solid var(--line);gap:30px;padding:0 12px}
-.check-row.headrow{min-height:50px;font-size:19px;color:var(--muted);font-weight:820}
-.check-row strong{font-size:26px}.check-row p{font-size:24px;line-height:1.35;color:#424b55}
-.badge{justify-self:end;font-size:21px;font-weight:850;padding:10px 16px;border:1px solid}
-.ok{color:var(--green);border-color:var(--green);background:#e4efed}
-.partial{color:var(--amber);border-color:var(--amber);background:#f3ead9}
-.need{color:var(--red);border-color:var(--red);background:#f0e1df}
-/* 05 anatomy + process */
-.anatomy{margin-top:34px;border-top:2px solid #44505d;border-bottom:2px solid #44505d}
-.an-row{display:grid;grid-template-columns:64px 168px 1.1fr 210px;align-items:center;gap:26px;min-height:76px;border-bottom:1px solid #35404b}
-.an-row:last-child{border-bottom:0}
-.an-row .n{font-size:18px;color:var(--teal);font-weight:850}
-.an-row h3{font-size:30px}.an-row p{font-size:23px;color:#b7c0c9}
-.an-row .mark{font-size:20px;font-weight:850;text-align:right;color:#7d8894}
-.an-row.done .mark{color:var(--teal)}
-.cycle{margin-top:30px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.cycle b{font-size:23px;font-weight:780;padding:14px 20px;border:1px solid #3e4854;background:#1a2028;color:#cfd7df}
-.cycle b.hi{border-color:var(--teal);color:#fff;background:#16302e}
-.cycle i{font-style:normal;color:var(--teal);font-size:24px}
-.cycle .loop{font-size:23px;color:#8f99a5;margin-left:8px}
-/* 06 levels */
-.levels{margin-top:38px;border-top:2px solid var(--line)}
-.level{display:grid;grid-template-columns:80px 250px 1fr 350px;align-items:center;min-height:116px;border-bottom:1px solid var(--line);gap:25px}
-.level .num{font-size:29px;color:var(--teal);font-weight:850}
-.level h3{font-size:31px}.level p{font-size:24px;color:#4d5661}
-.level .example{font-size:22px;color:var(--muted);text-align:right}
-.level.here{background:var(--soft);padding:0 22px;margin:0 -22px}
-.level.here .example{color:var(--green);font-weight:820}
-/* 07 timeline + track */
-.timeline{margin-top:34px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.month{min-height:284px;background:#1a2028;border-top:6px solid #48525e;padding:28px 24px}
-.month:first-child{border-color:var(--teal)}
-.month .m{font-size:21px;color:var(--teal);font-weight:850}
-.month h3{margin-top:24px;font-size:35px}
-.month p{margin-top:16px;font-size:23px;line-height:1.42;color:#aeb8c3}
-.trackband{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:48px;border-top:2px solid #3e4854;padding-top:26px}
-.tcol h3{font-size:34px}.tcol .role{margin-top:9px;font-size:24px;color:#9aa4b0}
-.tcol .steps{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:9px}
-.tcol .steps b{font-size:21px;font-weight:700;padding:12px 15px;border:1px solid #3e4854;background:#1a2028;color:#d3dae1}
-.tcol .steps i{font-style:normal;color:var(--teal);font-size:23px}
-/* 08 ask */
-.ask{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.askbox{border-top:7px solid var(--teal);padding-top:30px}
-.askbox .lbl{font-size:20px;font-weight:850;color:var(--teal);letter-spacing:.04em}
-.askbox h3{margin-top:18px;font-size:44px;line-height:1.18}
-.askitem{display:grid;grid-template-columns:150px 1fr;align-items:center;min-height:98px;border-bottom:1px solid var(--line);gap:22px}
-.askitem:first-of-type{border-top:1px solid var(--line)}
-.askitem b{font-size:22px;color:var(--muted);font-weight:820}
-.askitem span{font-size:27px;font-weight:700;line-height:1.35}
-.criteria{margin-top:34px;background:#fff;border-left:7px solid var(--teal);padding:26px 32px}
-.criteria .lbl{font-size:20px;font-weight:850;color:var(--teal)}
-.criteria ul{list-style:none;padding:0;margin:18px 0 0}
-.criteria li{font-size:25px;line-height:1.4;margin:13px 0;padding-left:24px;position:relative;font-weight:620}
-.criteria li:before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;background:var(--teal)}
-/* 09 close */
-.close{text-align:left;max-width:1560px}.close h2{font-size:88px}
-.takeaways{margin-top:52px;border-top:2px solid #3c4651}
-.take{display:grid;grid-template-columns:78px 1fr;align-items:center;min-height:90px;border-bottom:1px solid #36404b;font-size:28px;color:#c5cdd5}
-.take b{color:var(--teal);font-size:22px}
-.close .last{margin-top:40px;font-size:30px;color:#aeb8c3}.close .last strong{color:#fff}
-/* controls */
-.controls{position:fixed;z-index:10;right:22px;bottom:18px;display:flex;gap:8px}
-.controls button{width:44px;height:44px;border:1px solid rgba(255,255,255,.22);background:rgba(15,19,24,.82);color:#fff;border-radius:50%;font-size:19px;cursor:pointer}
-.controls button:hover{background:var(--teal)}
-@media print{
- html,body{overflow:visible;background:#fff}
- .deck{position:static;width:auto;height:auto;transform:none}
- .slide{position:relative;width:1920px;height:1080px;opacity:1;visibility:visible;transform:none;break-after:page}
- .b{opacity:1;transform:none}
- .controls{display:none}
- .slide.dark{background:#fff;color:var(--ink)}
- .dark .head,.dark .foot,.dark .muted{color:var(--muted)}
- .dark .brand{color:var(--ink)}
- .dark .sub{color:#424a54}
- .anatomy{border-color:var(--ink)}
- .an-row{border-bottom-color:var(--line)}
- .an-row p{color:#4d5661}.an-row .mark{color:var(--muted)}
- .cycle b{background:#fff;border-color:var(--line);color:var(--ink)}
- .cycle b.hi{background:var(--soft);border-color:var(--teal);color:var(--ink)}
- .cycle .loop{color:var(--muted)}
- .month{background:#fff;border:1px solid var(--line);border-top:6px solid #9aa4b0}
- .month:first-child{border-top-color:var(--teal)}
- .month p{color:#4d5661}
- .trackband{border-top-color:var(--line)}
- .tcol .role{color:var(--muted)}
- .tcol .steps b{background:#fff;border-color:var(--line);color:var(--ink)}
- .takeaways,.take{border-color:var(--line)}
- .take{color:#3c444e}
- .close .last{color:#4d5661}.close .last strong{color:var(--ink)}
- .framewrap iframe{display:none}
- .framewrap .framefall{display:flex}
+/* ═══════════════════════════════════════════════════════════
+   설계 언어 — 딥 네이비 / 페이퍼 그레이 2색 + 테라코타 액센트
+   액센트는 "아직 공사가 남은 곳"에만 씁니다. 시선이 갈 곳입니다.
+   ═══════════════════════════════════════════════════════════ */
+:root{
+  --deep:#070B20; --deep-2:#0C1229; --deep-3:#141B33;
+  --paper:#E3E6EB; --paper-2:#EDEFF2;
+  --accent:#D4744D; --accent-ink:#A0431F;
+  --on-deep:#E3E6EB; --on-deep-mute:#98A2B8;
+  --on-paper:#070B20; --on-paper-mute:#4A5268;
+  --rule-deep:rgba(227,230,235,.15); --rule-paper:rgba(7,11,32,.14);
+  --pad:clamp(22px,min(4.4vw,5.2vh),88px);
+  --ease:cubic-bezier(.16,.84,.36,1);
 }
-@media(prefers-reduced-motion:reduce){.slide,.b{transition:none}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--deep);color:var(--on-deep);
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-weight:450;word-break:keep-all;overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,p,figure,blockquote{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+
+/* 브라우저가 기본으로 그리는 표면도 디자인의 일부입니다 */
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
+html{scrollbar-color:var(--deep-3) var(--deep);scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--deep)}
+::-webkit-scrollbar-thumb{background:var(--deep-3);border:3px solid var(--deep);border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+/* ── 스크롤 구조 ─────────────────────────────────────────── */
+.stage{height:100dvh;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory}
+.act{
+  min-height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;
+  padding:calc(var(--pad) * .92) var(--pad);
+  display:grid;grid-template-rows:auto 1fr auto;gap:clamp(12px,min(2.4vw,2.4vh),34px);
+  position:relative;background:var(--deep);
+}
+.act.light{background:var(--paper);color:var(--on-paper)}
+.act.light .mute{color:var(--on-paper-mute)}
+.mute{color:var(--on-deep-mute)}
+.accent{color:var(--accent)}
+.act.light .accent{color:var(--accent-ink)}
+
+.act-top{
+  display:flex;justify-content:space-between;align-items:baseline;gap:24px;
+  font-size:clamp(12px,.86vw,15px);font-weight:650;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--on-deep-mute);
+  padding-bottom:14px;border-bottom:1px solid var(--rule-deep);
+}
+.act.light .act-top{color:var(--on-paper-mute);border-bottom-color:var(--rule-paper)}
+.act-top .seq{font-variant-numeric:tabular-nums}
+.act-body{align-self:center;width:100%;max-width:1680px;margin:0 auto}
+.act-foot{
+  display:flex;justify-content:space-between;align-items:baseline;gap:24px;
+  font-size:clamp(12px,.88vw,16px);color:var(--on-deep-mute);
+  padding-top:14px;border-top:1px solid var(--rule-deep);
+}
+.act.light .act-foot{color:var(--on-paper-mute);border-top-color:var(--rule-paper)}
+.act-foot b{font-weight:700;color:var(--on-deep)}
+.act.light .act-foot b{color:var(--on-paper)}
+
+/* ── 타이포 ──────────────────────────────────────────────── */
+.display{font-size:clamp(34px,min(5.6vw,8.4vh),104px);line-height:.98;letter-spacing:-.045em;font-weight:800}
+.title{font-size:clamp(27px,min(3.9vw,5.5vh),72px);line-height:1.04;letter-spacing:-.042em;font-weight:790}
+.lede{
+  margin-top:clamp(11px,min(1.8vw,2.1vh),30px);
+  font-size:clamp(15px,min(1.32vw,1.9vh),26px);line-height:1.5;font-weight:500;
+  color:var(--on-deep-mute);max-width:44ch;
+}
+.act.light .lede{color:var(--on-paper-mute)}
+.thin{font-weight:350;color:var(--on-deep-mute)}
+.act.light .thin{color:var(--on-paper-mute)}
+
+/* ── 진행 레일 (우측 목차) ───────────────────────────────── */
+.rail{
+  position:fixed;z-index:40;right:clamp(10px,1.2vw,22px);top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;align-items:flex-end;gap:10px;
+}
+.rail-ticks{display:flex;flex-direction:column;gap:3px}
+.railbtn{
+  width:26px;height:26px;padding:0;display:grid;place-items:center;cursor:pointer;
+  border:1px solid var(--rule-deep);background:transparent;color:inherit;
+  transition:background-color .26s var(--ease),border-color .26s var(--ease),color .26s var(--ease),opacity .26s var(--ease);
+}
+.rail.on-light .railbtn{border-color:var(--rule-paper)}
+.railbtn:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:#fff}
+.railbtn:disabled{opacity:.22;cursor:default}
+.railbtn svg{width:11px;height:11px}
+.rail a{
+  position:relative;display:flex;align-items:center;justify-content:flex-end;
+  text-decoration:none;color:inherit;padding:3px 2px;
+}
+.rail .tick{
+  width:34px;height:2px;background:currentColor;opacity:.28;
+  transform:scaleX(.53);transform-origin:right center;
+  transition:transform .38s var(--ease),opacity .38s var(--ease),background-color .38s var(--ease);
+}
+.rail .name{
+  position:absolute;right:calc(100% + 10px);top:50%;
+  font-size:11px;font-weight:650;letter-spacing:.02em;white-space:nowrap;
+  opacity:0;transform:translateY(-50%) translateX(5px);
+  transition:opacity .3s var(--ease),transform .38s var(--ease);
+}
+.rail a:hover .name,.rail a:focus-visible .name{opacity:.72;transform:translateY(-50%) translateX(0)}
+.rail a[aria-current="true"] .tick{transform:scaleX(1);opacity:1;background:var(--accent)}
+.rail a[aria-current="true"]:hover .name,.rail a[aria-current="true"]:focus-visible .name{opacity:1;color:var(--accent)}
+.rail.on-light{color:var(--on-paper)}
+.rail.on-light a[aria-current="true"] .name{color:var(--accent-ink)}
+.rail.on-light a[aria-current="true"] .tick{background:var(--accent-ink)}
+
+/* ── 진입 연출 (조용하게) ────────────────────────────────── */
+.r{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.act.seen .r{opacity:1;transform:none}
+.act.seen .r:nth-child(2){transition-delay:.05s}
+.act.seen .r:nth-child(3){transition-delay:.1s}
+.act.seen .r:nth-child(4){transition-delay:.15s}
+.act.seen .r:nth-child(5){transition-delay:.2s}
+.act.seen .r:nth-child(6){transition-delay:.25s}
+
+/* ═══ 01 표지 ══════════════════════════════════════════════ */
+.cover{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,90px);align-items:center}
+.cover-mark{
+  display:flex;align-items:center;gap:16px;margin-bottom:clamp(20px,2.4vw,42px);
+  font-size:clamp(12px,.84vw,15px);font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);
+}
+.cover-mark::after{content:"";flex:1;height:1px;background:var(--rule-deep);max-width:180px}
+.elevation{width:100%;height:auto;max-height:64vh;display:block}
+.elevation .fl{transform-origin:center;opacity:0;transform:translateY(26px) scaleX(.86)}
+.act.seen .elevation .fl{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.act.seen .elevation .fl:nth-child(1){transition-delay:.10s}
+.act.seen .elevation .fl:nth-child(2){transition-delay:.19s}
+.act.seen .elevation .fl:nth-child(3){transition-delay:.28s}
+.act.seen .elevation .fl:nth-child(4){transition-delay:.37s}
+.act.seen .elevation .fl:nth-child(5){transition-delay:.46s}
+.act.seen .elevation .fl:nth-child(6){transition-delay:.55s}
+.act.seen .elevation .fl:nth-child(7){transition-delay:.64s}
+.act.seen .elevation .fl:nth-child(8){transition-delay:.73s}
+
+/* ═══ 02 비유 대응표 ═══════════════════════════════════════ */
+.mapping{margin-top:clamp(13px,min(3vw,2.9vh),46px);border-top:2px solid var(--rule-paper)}
+.map-row{
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;gap:clamp(16px,2.4vw,48px);
+  padding:clamp(8px,min(1.65vw,2vh),24px) 0;border-bottom:1px solid var(--rule-paper);
+}
+.map-row .side{font-size:clamp(16px,1.55vw,30px);font-weight:740;line-height:1.24;letter-spacing:-.03em}
+.map-row .side:first-child{text-align:right}
+.map-head span:first-child{text-align:right}
+.map-row .side.b{color:var(--on-paper-mute);font-weight:600}
+.map-row .arrow{width:clamp(22px,2.2vw,40px);height:1px;background:var(--on-paper-mute);opacity:.5;position:relative}
+.map-row .arrow::after{
+  content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;
+  border-right:1px solid var(--on-paper-mute);border-top:1px solid var(--on-paper-mute);transform:rotate(45deg);
+}
+.map-head{
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  gap:clamp(16px,2.4vw,48px);padding-bottom:11px;
+  font-size:clamp(11px,.82vw,14px);font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--on-paper-mute);
+}
+.map-head span:nth-child(2){width:clamp(22px,2.2vw,40px)}
+
+/* ═══ 03 설계 의뢰서 ═══════════════════════════════════════ */
+.brief-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,4.6vw,84px);align-items:center}
+.sheet{
+  background:var(--paper);color:var(--on-paper);
+  padding:clamp(24px,2.6vw,48px);
+  box-shadow:0 26px 60px -18px rgba(0,0,0,.55);
+  position:relative;
+}
+.sheet-tag{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  padding-bottom:14px;margin-bottom:clamp(18px,1.8vw,30px);
+  border-bottom:1px solid var(--on-paper);
+  font-size:clamp(11px,.8vw,14px);font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+}
+.sheet-tag .no{font-variant-numeric:tabular-nums;color:var(--on-paper-mute)}
+.sheet blockquote{
+  font-size:clamp(15px,1.32vw,26px);line-height:1.62;font-weight:560;letter-spacing:-.022em;
+}
+.sheet mark{background:transparent;color:var(--accent-ink);font-weight:760;padding:0;
+  text-decoration:underline;text-decoration-color:rgba(196,98,60,.45);
+  text-decoration-thickness:2px;text-underline-offset:.22em}
+.specs{
+  margin-top:clamp(20px,2.1vw,36px);padding-top:clamp(16px,1.6vw,26px);
+  border-top:1px solid var(--rule-paper);
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;
+  background:var(--rule-paper);
+}
+.specs li{
+  background:var(--paper);padding:clamp(11px,1.05vw,17px) clamp(8px,.7vw,12px);
+  font-size:clamp(12px,1vw,19px);font-weight:700;letter-spacing:-.02em;
+}
+
+/* ═══ 시연 영상 슬롯 ═══════════════════════════════════════ */
+.reel{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,.58fr);gap:clamp(26px,3.6vw,64px);align-items:center}
+.reel-frame{
+  position:relative;aspect-ratio:16/9;width:100%;
+  background:var(--deep-2);border:1px solid var(--rule-deep);overflow:hidden;
+  box-shadow:0 30px 70px -22px rgba(0,0,0,.6);
+}
+.act.light .reel-frame{border-color:rgba(7,11,32,.2);box-shadow:0 24px 56px -20px rgba(7,11,32,.34)}
+.reel-frame .reel-empty{color:var(--on-deep)}
+.act.light .reel-frame .reel-empty p{color:var(--on-deep-mute)}
+.act.light .reel-frame .reel-empty code{color:var(--accent);background:rgba(212,116,77,.15)}
+.reel-frame video,.reel-frame iframe{width:100%;height:100%;display:block;border:0;object-fit:cover;background:#000}
+.reel-empty{
+  position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;
+  padding:clamp(22px,2.8vw,54px);gap:clamp(12px,1.2vw,20px);
+}
+.reel-frame[data-empty="true"] .reel-empty{display:flex}
+.reel-frame[data-empty="true"] video,.reel-frame[data-empty="true"] iframe{visibility:hidden}
+.reel-empty .slot-icon{width:clamp(34px,3.2vw,54px);height:auto;color:var(--accent);opacity:.9}
+.reel-empty h3{font-size:clamp(16px,1.5vw,30px);font-weight:740;letter-spacing:-.03em;line-height:1.24}
+.reel-empty p{font-size:clamp(12px,1vw,18px);line-height:1.5;color:var(--on-deep-mute);max-width:52ch}
+.act.light .reel-empty p{color:var(--on-paper-mute)}
+.reel-empty code{
+  font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+  font-size:.92em;background:rgba(196,98,60,.13);color:var(--accent);padding:.15em .45em;
+}
+.act.light .reel-empty code{color:var(--accent-ink);background:rgba(196,98,60,.15)}
+.reel-note h2{font-size:clamp(19px,1.9vw,38px);line-height:1.2;letter-spacing:-.035em;font-weight:770}
+.reel-note ul{margin-top:clamp(16px,1.7vw,28px);border-top:1px solid var(--rule-deep)}
+.act.light .reel-note ul{border-top-color:var(--rule-paper)}
+.reel-note li{
+  padding:clamp(10px,1.05vw,17px) 0;border-bottom:1px solid var(--rule-deep);
+  font-size:clamp(13px,1.08vw,21px);line-height:1.4;font-weight:560;
+}
+.act.light .reel-note li{border-bottom-color:var(--rule-paper)}
+.link-out{
+  display:inline-flex;align-items:center;gap:10px;margin-top:clamp(18px,1.9vw,32px);
+  font-size:clamp(13px,1.06vw,20px);font-weight:740;color:var(--accent);text-decoration:none;
+  border-bottom:1px solid currentColor;padding-bottom:3px;
+}
+.act.light .link-out{color:var(--accent-ink)}
+.link-out svg{width:1em;height:1em;flex:none;transition:transform .3s var(--ease)}
+.link-out:hover svg{transform:translate(4px,-4px)}
+
+/* ═══ 05 준공 검사표 ═══════════════════════════════════════ */
+.verdict{
+  font-size:clamp(17px,1.72vw,34px);line-height:1.34;font-weight:750;letter-spacing:-.035em;
+  padding-bottom:clamp(11px,min(1.9vw,2.2vh),28px);
+}
+.inspect{border-top:2px solid var(--on-paper)}
+.inspect-head{
+  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr) 130px;
+  gap:clamp(14px,1.9vw,38px);padding:11px 0;
+  font-size:clamp(11px,.8vw,14px);font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--on-paper-mute);border-bottom:1px solid var(--rule-paper);
+}
+.inspect-head span:last-child{text-align:right}
+.irow{
+  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr) 130px;
+  gap:clamp(14px,1.9vw,38px);align-items:center;
+  padding:clamp(7px,min(1.4vw,1.7vh),20px) 0;border-bottom:1px solid var(--rule-paper);
+}
+.irow strong{font-size:clamp(15px,1.38vw,27px);font-weight:750;letter-spacing:-.03em}
+.irow p{font-size:clamp(12.5px,1.06vw,20px);line-height:1.42;color:var(--on-paper-mute)}
+.chip{
+  justify-self:end;font-size:clamp(11px,.86vw,15px);font-weight:750;letter-spacing:.02em;
+  padding:7px 13px;white-space:nowrap;border:1px solid transparent;
+}
+.chip.done{background:rgba(7,11,32,.9);color:var(--paper)}
+.chip.part{border-color:var(--on-paper-mute);color:var(--on-paper-mute)}
+.chip.todo{border-color:var(--accent-ink);color:var(--accent-ink);border-style:dashed}
+
+/* ═══ 06 6개 층 단면도 (핵심 도해) ═════════════════════════ */
+.section-cut{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(28px,4.4vw,80px);align-items:center}
+.cutaway{width:100%;height:auto;max-height:66vh;display:block}
+.cutaway .storey{opacity:0;transform:translateY(30px)}
+.act.seen .cutaway .storey{opacity:1;transform:none;transition:opacity .62s var(--ease),transform .78s var(--ease)}
+.act.seen .cutaway .storey.s1{transition-delay:.14s}
+.act.seen .cutaway .storey.s2{transition-delay:.28s}
+.act.seen .cutaway .storey.s3{transition-delay:.42s}
+.act.seen .cutaway .storey.s4{transition-delay:.56s}
+.act.seen .cutaway .storey.s5{transition-delay:.70s}
+.act.seen .cutaway .storey.s6{transition-delay:.84s}
+.act.seen .cutaway .waterline{opacity:1;transition:opacity .5s var(--ease) .92s}
+.cutaway .waterline{opacity:0}
+
+.storeys{border-top:1px solid var(--rule-deep)}
+.storey-row{
+  display:grid;grid-template-columns:38px minmax(0,.72fr) minmax(0,1fr) auto;
+  align-items:center;gap:clamp(12px,1.5vw,30px);
+  padding:clamp(6px,min(1.22vw,1.55vh),18px) 0;border-bottom:1px solid var(--rule-deep);
+}
+.storey-row .lv{font-size:clamp(11px,.84vw,15px);font-weight:750;color:var(--on-deep-mute);font-variant-numeric:tabular-nums}
+.storey-row h3{font-size:clamp(15px,1.34vw,26px);font-weight:750;letter-spacing:-.03em}
+.storey-row h3 em{font-style:normal;font-weight:520;color:var(--on-deep-mute);font-size:clamp(12px,.96vw,18px);display:block;margin-top:1px;letter-spacing:0}
+.storey-row p{font-size:clamp(12px,1.02vw,19px);line-height:1.4;color:var(--on-deep-mute)}
+.storey-row .state{font-size:clamp(11px,.84vw,15px);font-weight:750;white-space:nowrap;text-align:right}
+.storey-row.built .lv,.storey-row.built .state{color:var(--paper)}
+.storey-row.todo .state{color:var(--accent)}
+
+/* ═══ 07 공사 7단계 ════════════════════════════════════════ */
+.phases{
+  margin-top:clamp(26px,3.2vw,56px);
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;
+  background:var(--rule-paper);border:1px solid var(--rule-paper);
+}
+.phase{
+  background:var(--paper);padding:clamp(11px,min(1.5vw,1.9vh),24px) clamp(9px,.95vw,17px);
+  display:flex;flex-direction:column;gap:clamp(7px,min(.95vw,1.2vh),15px);min-height:clamp(112px,min(17vw,18vh),225px);
+}
+.phase.done{background:var(--deep);color:var(--paper)}
+.phase .pn{font-size:clamp(10px,.76vw,13px);font-weight:750;letter-spacing:.14em;font-variant-numeric:tabular-nums;color:var(--on-paper-mute)}
+.phase.done .pn{color:var(--accent)}
+.phase svg{width:clamp(22px,2.1vw,36px);height:auto;color:var(--on-paper-mute)}
+.phase.done svg{color:var(--paper)}
+.phase h3{font-size:clamp(13px,1.14vw,22px);font-weight:750;letter-spacing:-.03em;line-height:1.2;margin-top:auto}
+.phase small{font-size:clamp(10.5px,.86vw,15px);line-height:1.36;color:var(--on-paper-mute);font-weight:500}
+.phase.done small{color:#98A2B8}
+.phase-legend{
+  margin-top:clamp(16px,1.8vw,30px);display:flex;flex-wrap:wrap;gap:clamp(14px,1.8vw,34px);
+  font-size:clamp(12px,1.02vw,19px);color:var(--on-paper-mute);
+}
+.phase-legend b{display:inline-flex;align-items:center;gap:9px;font-weight:600}
+.phase-legend i{width:14px;height:14px;flex:none;font-style:normal}
+.phase-legend .sw-done{background:var(--deep)}
+.phase-legend .sw-todo{background:var(--paper);border:1px solid var(--rule-paper)}
+
+/* ═══ 09 어떤 건물을 지을 것인가 ═══════════════════════════ */
+.typology{
+  margin-top:clamp(12px,min(3vw,2.7vh),44px);
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule-deep);
+  border:1px solid var(--rule-deep);
+}
+.typo{
+  background:var(--deep);padding:clamp(13px,min(1.9vw,2.2vh),30px) clamp(13px,1.5vw,26px);
+  display:flex;flex-direction:column;gap:clamp(8px,min(1.3vw,1.5vh),19px);
+}
+.typo.here{background:var(--deep-3)}
+.typo-art{height:clamp(48px,min(8.2vw,10.5vh),120px);display:flex;align-items:flex-end}
+.typo-art svg{width:100%;height:100%;color:var(--on-deep-mute)}
+.typo.here .typo-art svg{color:var(--accent)}
+.typo .tn{font-size:clamp(10px,.76vw,13px);font-weight:750;letter-spacing:.15em;color:var(--on-deep-mute);font-variant-numeric:tabular-nums}
+.typo.here .tn{color:var(--accent)}
+.typo h3{font-size:clamp(15px,1.38vw,27px);font-weight:770;letter-spacing:-.032em;line-height:1.16}
+.typo h3 em{font-style:normal;display:block;font-size:clamp(12px,.95vw,18px);font-weight:520;color:var(--on-deep-mute);margin-top:5px;letter-spacing:-.01em}
+.typo p{font-size:clamp(11.5px,.98vw,18px);line-height:1.44;color:var(--on-deep-mute)}
+.typo .need{
+  margin-top:auto;padding-top:clamp(11px,1.15vw,19px);border-top:1px solid var(--rule-deep);
+  font-size:clamp(11px,.92vw,17px);font-weight:680;color:var(--on-deep-mute);
+}
+.typo.here .need{color:var(--accent);border-top-color:rgba(196,98,60,.4)}
+
+/* ═══ 10 공사 일정 ═════════════════════════════════════════ */
+.schedule{margin-top:clamp(11px,min(2.7vw,2.5vh),40px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule-paper);border:1px solid var(--rule-paper)}
+.mon{background:var(--paper);padding:clamp(12px,min(1.85vw,2.1vh),28px) clamp(12px,1.4vw,24px);display:flex;flex-direction:column;gap:clamp(7px,min(1.1vw,1.3vh),16px);min-height:clamp(104px,min(15vw,15.5vh),200px)}
+.mon .mm{font-size:clamp(11px,.88vw,16px);font-weight:780;letter-spacing:.1em;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.mon h3{font-size:clamp(16px,1.5vw,29px);font-weight:770;letter-spacing:-.034em;line-height:1.14}
+.mon p{font-size:clamp(11.5px,.98vw,18px);line-height:1.45;color:var(--on-paper-mute);margin-top:auto}
+.tracks{margin-top:clamp(10px,min(2.4vw,2.2vh),36px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3.4vw,64px);padding-top:clamp(10px,min(2vw,1.9vh),28px);border-top:2px solid var(--rule-paper)}
+.track h3{font-size:clamp(16px,1.46vw,28px);font-weight:770;letter-spacing:-.032em}
+.track .who{margin-top:6px;font-size:clamp(12px,1vw,19px);color:var(--on-paper-mute)}
+.track .flow{margin-top:clamp(13px,1.4vw,24px);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.track .flow b{font-size:clamp(11px,.92vw,17px);font-weight:640;padding:8px 12px;border:1px solid var(--rule-paper);background:var(--paper-2)}
+.track .flow s{text-decoration:none;color:var(--on-paper-mute);opacity:.55}
+
+/* ═══ 11 착공 의뢰 ═════════════════════════════════════════ */
+.request{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(30px,4.6vw,84px);align-items:center}
+.ask h2{font-size:clamp(22px,2.5vw,48px);line-height:1.14;letter-spacing:-.038em;font-weight:790}
+.ask-list{margin-top:clamp(22px,2.5vw,44px);border-top:2px solid var(--rule-deep)}
+.ask-list li{
+  display:grid;grid-template-columns:clamp(78px,7.4vw,132px) minmax(0,1fr);
+  gap:clamp(14px,1.7vw,32px);align-items:center;
+  padding:clamp(8px,min(1.5vw,1.8vh),22px) 0;border-bottom:1px solid var(--rule-deep);
+}
+.ask-list b{font-size:clamp(11px,.84vw,15px);font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:var(--on-deep-mute)}
+.ask-list span{font-size:clamp(14px,1.24vw,24px);line-height:1.36;font-weight:640;letter-spacing:-.028em}
+.gate{background:var(--deep-2);border:1px solid var(--rule-deep);padding:clamp(22px,2.5vw,44px)}
+.gate h3{font-size:clamp(12px,.92vw,16px);font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:var(--on-deep-mute);padding-bottom:clamp(14px,1.4vw,24px);border-bottom:1px solid var(--rule-deep)}
+.gate ul{margin-top:clamp(14px,1.4vw,24px)}
+.gate li{
+  display:flex;gap:13px;align-items:flex-start;
+  font-size:clamp(13px,1.1vw,21px);line-height:1.42;font-weight:560;padding:clamp(7px,.72vw,12px) 0;
+}
+.gate li svg{width:clamp(15px,1.24vw,22px);height:auto;flex:none;margin-top:.16em}
+.gate .fit svg{color:var(--paper)}
+.gate .out{color:var(--on-deep-mute)}
+.gate .out svg{color:var(--accent)}
+.gate .split{margin-top:clamp(15px,1.5vw,26px);padding-top:clamp(13px,1.35vw,22px);border-top:1px solid var(--rule-deep)}
+
+/* ═══ 12 마무리 ════════════════════════════════════════════ */
+.closing{max-width:1500px}
+.keys{margin-top:clamp(15px,min(3.6vw,3.4vh),54px);border-top:2px solid var(--rule-deep)}
+.keys li{
+  display:grid;grid-template-columns:clamp(34px,3.4vw,62px) minmax(0,1fr);
+  gap:clamp(14px,1.7vw,32px);align-items:baseline;
+  padding:clamp(9px,min(1.55vw,1.85vh),24px) 0;border-bottom:1px solid var(--rule-deep);
+  font-size:clamp(14px,1.26vw,25px);line-height:1.4;font-weight:560;
+}
+.keys b{font-size:clamp(11px,.84vw,15px);font-weight:750;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.1em}
+.sendoff{
+  margin-top:clamp(26px,3.2vw,54px);font-size:clamp(15px,1.32vw,26px);line-height:1.52;
+  color:var(--on-deep-mute);font-weight:500;
+}
+.sendoff strong{color:var(--paper);font-weight:760}
+
+/* ── 조작 ────────────────────────────────────────────────── */
+
+/* ── 반응형 ──────────────────────────────────────────────── */
+@media (max-width:1080px){
+  .stage{scroll-snap-type:none}
+  .act{min-height:auto;padding-top:clamp(52px,9vw,80px);padding-bottom:clamp(52px,9vw,80px)}
+  .cover,.brief-wrap,.reel,.section-cut,.request{grid-template-columns:1fr}
+  .cover-visual,.reel-note{order:2}
+  .phases{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .typology,.schedule{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tracks{grid-template-columns:1fr}
+  .rail{display:none}
+  .inspect-head,.irow{grid-template-columns:minmax(0,1fr) auto;row-gap:7px}
+  .inspect-head span:nth-child(2){display:none}
+  .irow strong{grid-column:1;grid-row:1}
+  .irow .chip{grid-column:2;grid-row:1}
+  .irow p{grid-column:1 / -1;grid-row:2}
+  .storey-row{grid-template-columns:28px minmax(0,1fr) auto;row-gap:5px}
+  .storey-row .lv{grid-column:1;grid-row:1}
+  .storey-row h3{grid-column:2;grid-row:1}
+  .storey-row .state{grid-column:3;grid-row:1}
+  .storey-row p{grid-column:2 / -1;grid-row:2}
+}
+@media (max-width:620px){
+  .phases,.typology,.schedule{grid-template-columns:1fr}
+  .map-row{grid-template-columns:1fr;gap:5px}
+  .map-row .arrow{display:none}
+  .map-head{display:none}
+  .map-row .side:first-child{text-align:left}
+  .ask-list li{grid-template-columns:1fr;gap:5px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  .r,.elevation .fl,.cutaway .storey,.cutaway .waterline{opacity:1;transform:none}
+}
+
+/* ── 인쇄 (배포용 유인물) ────────────────────────────────── */
+@media print{
+  body{background:#fff;color:#000}
+  .stage{height:auto;overflow:visible}
+  .act{min-height:auto;page-break-after:always;background:#fff!important;color:#000!important;padding:13mm 16mm}
+  .act:last-of-type{page-break-after:auto}
+  /* 인쇄 폭(약 987px)에서 모바일 분기가 걸려 세로로 늘어나는 것을 막습니다 */
+  .cover,.brief-wrap,.reel,.section-cut,.request{grid-template-columns:1fr 1fr;gap:14mm}
+  .phases{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .typology,.schedule{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tracks{grid-template-columns:1fr 1fr}
+  .inspect-head,.irow{grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr) 120px}
+  .storey-row{grid-template-columns:34px minmax(0,.72fr) minmax(0,1fr) auto}
+  .storey-row p,.irow p{grid-column:auto}
+  .map-row{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .map-row .arrow{display:block}
+  .ask-list li{grid-template-columns:110px minmax(0,1fr)}
+  .elevation,.cutaway{max-height:118mm}
+  .act .mute,.act .thin{color:#444!important}
+  .rail{display:none}
+  .r,.elevation .fl,.cutaway .storey,.cutaway .waterline{opacity:1!important;transform:none!important}
+  .sheet{box-shadow:none;border:1px solid #999}
+  .reel-frame{box-shadow:none;border:1px solid #999;background:#f4f4f4}
+  .reel-frame video,.reel-frame iframe{display:none}
+  .reel-frame .reel-empty{display:flex!important}
+  .phase.done,.chip.done{background:#000!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .typo,.typo.here{background:#fff!important;border:1px solid #bbb}
+  .gate{background:#fff;border-color:#999}
+}
 </style>
 </head>
 <body>
-<main class="deck" id="deck">
 
-<!-- 01 -->
-<section class="slide active" data-title="표지">
-  <div class="head"><span class="kicker">본부장급 AI 교육 · 8월</span><span class="page">01 / 09</span></div>
-  <div class="content cover">
-    <div><h1>6월에 만든<br><span class="muted">영어 학습기,</span><br>어디까지 작동할까?</h1>
-    <p class="sub">바이브코딩 결과물의 구조와 다음 단계</p></div>
-    <div class="cover-visual">
-      <div class="line"><b>01</b><span>화면에 보입니다</span></div>
-      <div class="line"><b>02</b><span>일부 기능이 작동합니다</span></div>
-      <div class="line"><b>03</b><span>계속 쓰려면 더 필요합니다</span></div>
+<!-- 우측 진행 레일 -->
+<nav class="rail" id="rail" aria-label="장 이동">
+  <button class="railbtn" id="prev" aria-label="이전 장">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M2 10l6-6 6 6"/></svg>
+  </button>
+  <div class="rail-ticks" id="railTicks"></div>
+  <button class="railbtn" id="next" aria-label="다음 장">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M2 6l6 6 6-6"/></svg>
+  </button>
+</nav>
+
+<main class="stage" id="stage">
+
+<!-- ═══════════ 01 · 표지 ═══════════ -->
+<section class="act" data-name="표지" aria-labelledby="t1">
+  <div class="act-top"><span>본부장급 AI 교육 · 8월</span><span class="seq">01 / 12</span></div>
+  <div class="act-body cover">
+    <div>
+      <p class="cover-mark r">Vibe Coding as Construction</p>
+      <h1 class="display r" id="t1">6월에 지은 건물,<br><span class="thin">지금 입주할 수</span><br>있습니까?</h1>
+      <p class="lede r">6월에 만든 영어 학습기가 지금 어디까지 지어져 있는지,
+        건물 짓는 과정에 비유해 함께 살펴봅니다.</p>
+    </div>
+    <div class="cover-visual r">
+      <!-- 건물 입면도: 흐르는 형태의 층 슬래브가 아래에서부터 쌓입니다 -->
+      <svg class="elevation" viewBox="0 0 460 560" fill="none" aria-hidden="true"
+           stroke="currentColor" stroke-width="1.1" vector-effect="non-scaling-stroke">
+        <g class="fl" opacity=".34"><path d="M40 512h380M62 512v34M398 512v34"/></g>
+        <g class="fl" opacity=".4"><path d="M52 512c0-26 34-42 178-42s178 16 178 42" fill="none"/><path d="M96 470v42M170 470v42M244 470v42M318 470v42"/></g>
+        <g class="fl" opacity=".5"><path d="M58 470c0-25 32-40 172-40s172 15 172 40" fill="none"/><path d="M100 430v40M172 430v40M244 430v40M314 430v40"/></g>
+        <g class="fl" opacity=".62"><path d="M66 430c0-24 30-39 164-39s164 15 164 39" fill="none"/><path d="M104 391v39M174 391v39M244 391v39M312 391v39"/></g>
+        <g class="fl" opacity=".74"><path d="M76 391c0-24 28-38 154-38s154 14 154 38" fill="none"/><path d="M110 353v38M177 353v38M244 353v38M308 353v38"/></g>
+        <g class="fl" opacity=".86"><path d="M88 353c0-23 26-37 142-37s142 14 142 37" fill="none"/><path d="M118 316v37M181 316v37M244 316v37M304 316v37"/></g>
+        <g class="fl"><path d="M104 316c0-23 24-36 126-36s126 13 126 36" fill="none"/><path d="M128 280v36M186 280v36M244 280v36M300 280v36"/></g>
+        <!-- 아직 짓지 않은 상층부 -->
+        <g class="fl" opacity=".95">
+          <path d="M124 280c0-22 22-35 106-35s106 13 106 35" fill="none" stroke-dasharray="5 7"/>
+          <path d="M150 245v35M197 245v35M244 245v35M291 245v35" stroke-dasharray="5 7" opacity=".6"/>
+          <path d="M148 245c0-21 20-33 82-33s82 12 82 33" fill="none" stroke-dasharray="5 7" opacity=".7"/>
+          <path d="M172 212c0-20 18-31 58-31s58 11 58 31" fill="none" stroke-dasharray="5 7" opacity=".45"/>
+        </g>
+        <!-- 지반선 -->
+        <path d="M10 546h440" stroke-width="1.6" opacity=".5"/>
+      </svg>
     </div>
   </div>
-  <div class="foot"><span class="brand">워크이노베이션센터 · AI디자인랩</span><span>2026. 08</span></div>
+  <div class="act-foot"><b>워크이노베이션센터 · AI디자인랩</b><span>2026. 08</span></div>
 </section>
 
-<!-- 02 -->
-<section class="slide" data-title="6월 지시문">
-  <div class="head"><span class="kicker">지난 교육 돌아보기</span><span class="page">02 / 09</span></div>
-  <div class="content june">
-    <div><h2>6월에는<br><span class="muted">영어 학습기</span>를<br>직접 만들었습니다.</h2>
-    <p class="sub">프롬프트 작성법은 반복하지 않고, 당시 무엇을 요청했는지만 다시 봅니다.</p></div>
-    <div class="prompt">
-      <span class="label">6월에 실제로 입력한 지시</span>
-      <blockquote>경영층이 글로벌 비즈니스 영어를 학습할 수 있는 웹페이지. <mark>독해·듣기·말하기</mark>와 <mark>실시간 AI 튜터</mark>를 제공하고, 외신 기사와 비즈니스 대화가 <mark>매일 자동으로 갱신</mark>되도록 해줘. <mark>PC·모바일</mark>에서 설치 없이 실행할 수 있게 해줘.</blockquote>
-      <div class="requirements b"><span>독해·듣기·말하기</span><span>실시간 AI 튜터</span><span>매일 자동 갱신</span><span>PC·모바일</span><span>무설치 HTML</span><span>직관적인 사용화면</span></div>
+<!-- ═══════════ 02 · 비유 ═══════════ -->
+<section class="act light" data-name="비유" aria-labelledby="t2">
+  <div class="act-top"><span>오늘의 관점</span><span class="seq">02 / 12</span></div>
+  <div class="act-body">
+    <h2 class="title r" id="t2">화면을 만드는 일은<br><span class="thin">건물을 짓는 일과 같습니다.</span></h2>
+    <p class="lede r">용어를 외우실 필요는 없습니다. 건물을 떠올리시면 지금 무엇이 되어 있고
+      무엇이 남았는지 그대로 보입니다.</p>
+    <div class="mapping r">
+      <div class="map-head"><span>건물을 지을 때</span><span></span><span>화면을 만들 때</span></div>
+      <div class="map-row"><span class="side">건축주가 원하는 건물을 설명합니다</span><i class="arrow"></i><span class="side b">AI에게 만들 것을 설명합니다</span></div>
+      <div class="map-row"><span class="side">조감도와 모델하우스가 먼저 나옵니다</span><i class="arrow"></i><span class="side b">AI가 화면을 먼저 만들어 줍니다</span></div>
+      <div class="map-row"><span class="side">골조를 세우고 배관·전기를 넣습니다</span><i class="arrow"></i><span class="side b">동작·저장·외부 연결을 붙입니다</span></div>
+      <div class="map-row"><span class="side">준공 검사를 받고 입주합니다</span><i class="arrow"></i><span class="side b">실제 사용자에게 배포합니다</span></div>
+      <div class="map-row"><span class="side">관리사무소가 건물을 계속 돌봅니다</span><i class="arrow"></i><span class="side b">보안·비용·오류를 계속 운영합니다</span></div>
     </div>
   </div>
-  <div class="foot"><span>오늘은 요청한 기능이 실제로 어디까지 작동하는지 확인합니다.</span><span class="brand">AI디자인랩</span></div>
+  <div class="act-foot"><span>모델하우스가 지어졌다고 해서 입주할 수 있는 것은 아닙니다.</span><b>AI디자인랩</b></div>
 </section>
 
-<!-- 03 -->
-<section class="slide" data-title="결과물 다시 보기">
-  <div class="head"><span class="kicker">6월 결과물 다시 보기</span><span class="page">03 / 09</span></div>
-  <div class="content tutor-layout">
-    <div class="browser">
-      <div class="browserbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="url">jaydendom27-web.github.io/ets-claude/</span></div>
-      <div class="framewrap" id="framewrap">
-        <iframe id="demoFrame" src="https://jaydendom27-web.github.io/ets-claude/" title="6월 영어 학습기 예시"></iframe>
-        <div class="framefall">
-          <span class="tag">사내망에서 외부 화면이 열리지 않습니다</span>
-          <h3>6월 결과물은<br>다음 화면으로 구성되어 있습니다.</h3>
-          <ul>
-            <li>상단 — 오늘의 외신 기사 1건과 비즈니스 대화 1건</li>
-            <li>좌측 — 독해 / 듣기 / 말하기 메뉴</li>
-            <li>중앙 — 지문·음성 재생 버튼·이해도 퀴즈</li>
-            <li>우측 — AI 영어 튜터 질문 입력창과 학습 진행률</li>
-          </ul>
-          <p class="url-text">jaydendom27-web.github.io/ets-claude/</p>
-        </div>
+<!-- ═══════════ 03 · 설계 의뢰서 ═══════════ -->
+<section class="act" data-name="설계 의뢰" aria-labelledby="t3">
+  <div class="act-top"><span>지난 교육 돌아보기</span><span class="seq">03 / 12</span></div>
+  <div class="act-body brief-wrap">
+    <div>
+      <h2 class="title r" id="t3">6월에는<br><span class="thin">설계 의뢰서를</span><br>직접 써 보셨습니다.</h2>
+      <p class="lede r">프롬프트 작성법은 다시 다루지 않습니다.
+        무엇을 요청하셨는지만 확인하고, 그 요청이 실제로 어디까지 지어졌는지 보겠습니다.</p>
+    </div>
+    <div class="sheet r">
+      <div class="sheet-tag"><span>설계 의뢰서</span><span class="no">2026 · 06</span></div>
+      <blockquote>경영층이 글로벌 비즈니스 영어를 학습할 수 있는 웹페이지.
+        <mark>독해·듣기·말하기</mark>와 <mark>실시간 AI 튜터</mark>를 제공하고,
+        외신 기사와 비즈니스 대화가 <mark>매일 자동으로 갱신</mark>되도록 해줘.
+        <mark>PC·모바일</mark>에서 설치 없이 실행할 수 있게 해줘.</blockquote>
+      <ul class="specs">
+        <li>독해·듣기·말하기</li><li>실시간 AI 튜터</li><li>매일 자동 갱신</li>
+        <li>PC·모바일</li><li>무설치 실행</li><li>직관적 사용화면</li>
+      </ul>
+    </div>
+  </div>
+  <div class="act-foot"><span>요청은 여섯 가지였습니다. 오늘은 여섯 가지가 각각 어디까지 왔는지 봅니다.</span><b>AI디자인랩</b></div>
+</section>
+
+<!-- ═══════════ 04 · 시연 영상 ① ═══════════ -->
+<section class="act light" data-name="시연 ①" aria-labelledby="t4">
+  <div class="act-top"><span>시연 · 6월 결과물</span><span class="seq">04 / 12</span></div>
+  <div class="act-body reel">
+    <!--
+      ▶ 영상 삽입 방법
+      아래 <source> 의 src="" 안에 영상 파일 경로를 넣으시면 됩니다.
+      예) <source src="videos/06-result.mp4" type="video/mp4">
+      경로가 비어 있으면 아래 안내 화면이 대신 표시됩니다.
+    -->
+    <figure class="reel-frame r" data-slot>
+      <video controls playsinline preload="metadata">
+        <source src="" type="video/mp4">
+      </video>
+      <div class="reel-empty">
+        <svg class="slot-icon" viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="28"/><path d="M16 9.5l10 5.5-10 5.5z" stroke-linejoin="round"/>
+        </svg>
+        <h3>6월 결과물 시연 영상</h3>
+        <p>화면을 열어 기사·퀴즈·튜터 입력창까지 눌러 보는 장면을 담습니다.
+          <code>&lt;source src=""&gt;</code> 에 영상 경로를 넣으면 이 안내 대신 영상이 재생됩니다.</p>
       </div>
-    </div>
-    <div class="actual-note">
-      <h3>화면만 보면<br><span class="teal">완성된 서비스</span>처럼 보입니다.</h3>
+    </figure>
+    <div class="reel-note r">
+      <h2 id="t4">조감도는<br><span class="accent">이렇게 나왔습니다.</span></h2>
       <ul>
         <li>오늘의 외신 기사와 비즈니스 대화</li>
-        <li>독해·듣기·말하기 메뉴</li>
-        <li>퀴즈와 학습 진행률</li>
-        <li>AI 영어 튜터와 질문 입력창</li>
+        <li>독해 · 듣기 · 말하기 메뉴</li>
+        <li>이해도 퀴즈와 학습 진행률</li>
+        <li>AI 영어 튜터 질문 입력창</li>
       </ul>
-      <a class="open-link" href="https://jaydendom27-web.github.io/ets-claude/" target="_blank" rel="noopener">전체 화면으로 열기 →</a>
+      <a class="link-out" href="https://jaydendom27-web.github.io/ets-claude/" target="_blank" rel="noopener">
+        직접 열어보기
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M6 3h7v7"/></svg>
+      </a>
     </div>
   </div>
-  <div class="foot"><span>화면을 직접 눌러보며 확인합니다.</span><span class="brand">AI디자인랩</span></div>
+  <div class="act-foot"><span>화면만 보면 완성된 서비스처럼 보입니다. 그래서 확인이 필요합니다.</span><b>AI디자인랩</b></div>
 </section>
 
-<!-- 04 -->
-<section class="slide" data-title="기능 점검">
-  <div class="head"><span class="kicker">요청한 기능을 하나씩 확인합니다</span><span class="page">04 / 09</span></div>
-  <div class="content">
-    <div class="verdict">미완성이 아닙니다. <span class="teal">어느 수준까지 쓸 것인지</span>를 정하지 않았을 뿐입니다.</div>
-    <div class="check-table">
-      <div class="check-row headrow"><span>6월에 요청한 내용</span><span>현재 예시본 확인 결과</span><span style="justify-self:end">상태</span></div>
-      <div class="check-row b"><strong>설치 없이 실행</strong><p>HTML을 열면 영어 학습 화면이 바로 표시됩니다.</p><span class="badge ok">작동</span></div>
-      <div class="check-row b"><strong>독해·퀴즈</strong><p>기사 내용을 읽고 문제에 답할 수 있습니다.</p><span class="badge ok">작동</span></div>
-      <div class="check-row b"><strong>듣기·말하기</strong><p>브라우저의 음성기능과 사용환경에 따라 작동합니다.</p><span class="badge partial">일부 작동</span></div>
-      <div class="check-row b"><strong>실시간 AI 튜터</strong><p>질문창은 있지만 현재는 오프라인 모드로 전환됩니다.</p><span class="badge need">추가 연결</span></div>
-      <div class="check-row b"><strong>매일 자동 갱신</strong><p>날짜와 내용은 보이지만 최신 콘텐츠 연결은 확인이 필요합니다.</p><span class="badge need">확인·연결</span></div>
-      <div class="check-row b"><strong>사용자별 진도</strong><p>진행률은 보이지만 사용자별 기록 저장은 별도 구조가 필요합니다.</p><span class="badge need">저장 필요</span></div>
+<!-- ═══════════ 05 · 준공 검사 ═══════════ -->
+<section class="act light" data-name="준공 검사" aria-labelledby="t5">
+  <div class="act-top"><span>요청한 여섯 가지를 하나씩 확인합니다</span><span class="seq">05 / 12</span></div>
+  <div class="act-body">
+    <h2 class="verdict r" id="t5">미완성이 아닙니다.
+      <span class="accent">어느 수준까지 지을 것인지</span>를 아직 정하지 않았을 뿐입니다.</h2>
+    <div class="inspect r">
+      <div class="inspect-head"><span>6월 의뢰 내용</span><span>현재 확인 결과</span><span>상태</span></div>
+      <div class="irow"><strong>설치 없이 실행</strong><p>화면을 열면 학습 화면이 바로 표시됩니다.</p><span class="chip done">완료</span></div>
+      <div class="irow"><strong>독해 · 퀴즈</strong><p>기사를 읽고 문제에 답할 수 있습니다.</p><span class="chip done">완료</span></div>
+      <div class="irow"><strong>듣기 · 말하기</strong><p>브라우저 음성 기능과 사용 환경에 따라 작동합니다.</p><span class="chip part">일부 작동</span></div>
+      <div class="irow"><strong>실시간 AI 튜터</strong><p>질문창은 있으나 현재는 오프라인 모드로 전환됩니다.</p><span class="chip todo">연결 필요</span></div>
+      <div class="irow"><strong>매일 자동 갱신</strong><p>날짜와 내용은 보이지만 최신 콘텐츠 연결은 확인이 필요합니다.</p><span class="chip todo">연결 필요</span></div>
+      <div class="irow"><strong>사용자별 진도</strong><p>진행률은 보이나 사용자별 기록 저장 구조가 없습니다.</p><span class="chip todo">저장 필요</span></div>
     </div>
   </div>
-  <div class="foot"><span>AI가 만든 결과는 직접 실행하고 확인해야 합니다.</span><span class="brand">AI디자인랩</span></div>
+  <div class="act-foot"><span>AI가 만든 결과는 반드시 직접 실행하고 확인해야 합니다.</span><b>AI디자인랩</b></div>
 </section>
 
-<!-- 05 -->
-<section class="slide dark" data-title="왜 이런 일이 생기는가">
-  <div class="head"><span class="kicker">왜 이런 차이가 생기는가</span><span class="page">05 / 09</span></div>
-  <div class="content">
-    <h2>하나의 결과물 안에<br>서로 다른 <span class="teal">여섯 가지</span>가 들어 있습니다.</h2>
-    <div class="anatomy">
-      <div class="an-row done b"><span class="n">01</span><h3>화면</h3><p>기사·메뉴·입력창·버튼이 보입니다.</p><span class="mark">6월에 완료</span></div>
-      <div class="an-row done b"><span class="n">02</span><h3>동작</h3><p>듣기·말하기·퀴즈·전송이 실제 실행됩니다.</p><span class="mark">6월에 일부</span></div>
-      <div class="an-row b"><span class="n">03</span><h3>저장</h3><p>학습 진도와 질문 이력이 남습니다.</p><span class="mark">미착수</span></div>
-      <div class="an-row b"><span class="n">04</span><h3>연결</h3><p>AI와 외신 콘텐츠를 불러옵니다.</p><span class="mark">미착수</span></div>
-      <div class="an-row b"><span class="n">05</span><h3>공유·권한</h3><p>여러 사용자가 각자 접속하고 기록을 구분합니다.</p><span class="mark">미착수</span></div>
-      <div class="an-row b"><span class="n">06</span><h3>운영</h3><p>보안·비용·오류·업데이트를 관리합니다.</p><span class="mark">미착수</span></div>
+<!-- ═══════════ 06 · 6개 층 단면도 (핵심) ═══════════ -->
+<section class="act" data-name="6개 층" aria-labelledby="t6">
+  <div class="act-top"><span>왜 이런 차이가 생기는가</span><span class="seq">06 / 12</span></div>
+  <div class="act-body section-cut">
+    <div>
+      <!-- 건물 단면도: 6개 층 중 아래 1.5개 층만 지어진 상태 -->
+      <svg class="cutaway" viewBox="0 0 400 470" fill="none" aria-hidden="true"
+           stroke="currentColor" stroke-width="1.2">
+        <!-- 06 운영 (미착수) -->
+        <g class="storey s6" opacity=".42">
+          <rect x="70" y="24" width="260" height="58" stroke-dasharray="5 7"/>
+          <path d="M70 82h260" stroke-dasharray="5 7"/>
+        </g>
+        <!-- 05 공유·권한 (미착수) -->
+        <g class="storey s5" opacity=".42">
+          <rect x="70" y="82" width="260" height="58" stroke-dasharray="5 7"/>
+          <path d="M140 82v58M270 82v58" stroke-dasharray="4 6" opacity=".6"/>
+        </g>
+        <!-- 04 연결 (미착수) -->
+        <g class="storey s4" opacity=".42">
+          <rect x="70" y="140" width="260" height="58" stroke-dasharray="5 7"/>
+          <path d="M100 140v58M330 169h-230" stroke-dasharray="4 6" opacity=".6"/>
+        </g>
+        <!-- 03 저장 (미착수) -->
+        <g class="storey s3" opacity=".42">
+          <rect x="70" y="198" width="260" height="58" stroke-dasharray="5 7"/>
+          <path d="M110 214h60v26h-60zM230 214h60v26h-60z" stroke-dasharray="4 6" opacity=".6"/>
+        </g>
+        <!-- 02 동작 (일부) -->
+        <g class="storey s2">
+          <rect x="70" y="256" width="260" height="58" opacity=".85"/>
+          <path d="M70 285h130" opacity=".85"/>
+          <path d="M200 285h130" stroke-dasharray="5 7" opacity=".5"/>
+          <path d="M130 256v58M200 256v58" opacity=".7"/>
+          <path d="M270 256v58" stroke-dasharray="5 7" opacity=".45"/>
+        </g>
+        <!-- 01 화면 (완료) -->
+        <g class="storey s1">
+          <rect x="70" y="314" width="260" height="72" stroke-width="1.7"/>
+          <path d="M92 336h60v34H92zM170 336h60v34h-60zM248 336h60v34h-60z" opacity=".75"/>
+        </g>
+        <!-- 기초 · 지반 -->
+        <g class="storey s1">
+          <path d="M70 386h260M56 400h288" stroke-width="1.7"/>
+          <path d="M62 400l-10 16M100 400l-10 16M138 400l-10 16M176 400l-10 16M214 400l-10 16M252 400l-10 16M290 400l-10 16M328 400l-10 16" opacity=".38"/>
+        </g>
+        <!-- 6월 완료선 -->
+        <g class="waterline">
+          <path d="M24 256h352" stroke="#D4744D" stroke-width="1.4" stroke-dasharray="9 6"/>
+          <text x="24" y="246" fill="#D4744D" stroke="none" font-size="13" font-weight="700"
+                font-family="Pretendard,sans-serif" letter-spacing=".06em">6월 공사 완료선</text>
+        </g>
+      </svg>
     </div>
-    <div class="cycle b">
-      <b class="hi">요구 설명</b><i>›</i><b class="hi">첫 결과</b><i>›</i><b class="hi">실행 확인</b><i>›</i><b>수정</b><i>›</i><b>연결</b><i>›</i><b>배포</b><i>›</i><b>운영</b>
-      <span class="loop">6월에는 앞의 세 단계까지 진행했습니다.</span>
+    <div>
+      <h2 class="title r" id="t6">하나의 결과물 안에<br><span class="accent">여섯 개 층</span>이 들어 있습니다.</h2>
+      <p class="lede r">6월에는 아래 두 개 층까지 올라갔습니다.
+        나머지 네 개 층은 아직 도면 상태입니다.</p>
+      <div class="storeys r">
+        <div class="storey-row todo"><span class="lv">06</span><h3>관리사무소<em>운영</em></h3><p>보안 · 비용 · 오류 · 업데이트를 계속 관리합니다.</p><span class="state">미착수</span></div>
+        <div class="storey-row todo"><span class="lv">05</span><h3>출입 통제<em>공유 · 권한</em></h3><p>여러 사람이 각자 접속하고 기록이 구분됩니다.</p><span class="state">미착수</span></div>
+        <div class="storey-row todo"><span class="lv">04</span><h3>배관 · 전기<em>외부 연결</em></h3><p>AI와 외신 콘텐츠를 실제로 불러옵니다.</p><span class="state">미착수</span></div>
+        <div class="storey-row todo"><span class="lv">03</span><h3>창고<em>데이터 저장</em></h3><p>학습 진도와 질문 이력이 남습니다.</p><span class="state">미착수</span></div>
+        <div class="storey-row built"><span class="lv">02</span><h3>골조<em>동작</em></h3><p>듣기 · 말하기 · 퀴즈 · 전송이 실제로 실행됩니다.</p><span class="state">일부 완료</span></div>
+        <div class="storey-row built"><span class="lv">01</span><h3>외관 · 마감<em>화면</em></h3><p>기사 · 메뉴 · 입력창 · 버튼이 보입니다.</p><span class="state">완료</span></div>
+      </div>
     </div>
   </div>
-  <div class="foot"><span>용어를 외우기보다, 무엇이 서로 다른 문제인지 구분하면 됩니다.</span><span class="brand">AI디자인랩</span></div>
+  <div class="act-foot"><span>겉이 완성되어 보이는 이유는, 가장 먼저 지어지는 것이 외관이기 때문입니다.</span><b>AI디자인랩</b></div>
 </section>
 
-<!-- 06 -->
-<section class="slide" data-title="목적별 수준">
-  <div class="head"><span class="kicker">목적에 따라 필요한 수준이 다릅니다</span><span class="page">06 / 09</span></div>
-  <div class="content">
-    <h2>모든 결과물을<br><span class="muted">정식 서비스로 만들 필요는 없습니다.</span></h2>
-    <div class="levels">
-      <div class="level here b"><span class="num">01</span><h3>시제품</h3><p>원하는 화면과 사용방법을 빠르게 확인</p><span class="example">6월 결과물이 여기 있습니다</span></div>
-      <div class="level b"><span class="num">02</span><h3>개인용 도구</h3><p>본인 PC에서 사용하고 간단히 기록</p><span class="example">저장 기능 추가</span></div>
-      <div class="level b"><span class="num">03</span><h3>공유용 도구</h3><p>여러 사람이 접속하고 각자 기록을 관리</p><span class="example">배포 · 로그인 · 데이터 저장</span></div>
-      <div class="level b"><span class="num">04</span><h3>운영 서비스</h3><p>최신 콘텐츠와 사용자 기록을 안정적으로 제공</p><span class="example">보안 · 비용 · 품질 · 유지관리</span></div>
+<!-- ═══════════ 07 · 공사 7단계 ═══════════ -->
+<section class="act light" data-name="공사 단계" aria-labelledby="t7">
+  <div class="act-top"><span>공사는 일곱 단계로 진행됩니다</span><span class="seq">07 / 12</span></div>
+  <div class="act-body">
+    <h2 class="title r" id="t7">6월에는<br><span class="thin">세 번째 단계까지 왔습니다.</span></h2>
+    <div class="phases r">
+      <div class="phase done"><span class="pn">01</span>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 6h22M4 12h14M4 18h18M4 24h9"/></svg>
+        <h3>요구 설명</h3><small>무엇을 만들지 알려줍니다</small></div>
+      <div class="phase done"><span class="pn">02</span>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="4" y="7" width="22" height="17"/><path d="M4 12h22M10 7v5"/></svg>
+        <h3>첫 결과</h3><small>조감도가 나옵니다</small></div>
+      <div class="phase done"><span class="pn">03</span>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="13" cy="13" r="8"/><path d="M19 19l7 7"/></svg>
+        <h3>실행 확인</h3><small>직접 눌러 봅니다</small></div>
+      <div class="phase"><span class="pn">04</span>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 24l4-1 13-13-3-3L7 20z"/><path d="M18 8l3 3"/></svg>
+        <h3>수정</h3><small>어긋난 곳을 고칩니다</small></div>
+      <div class="phase"><span class="pn">05</span>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="15" r="4"/><circle cx="22" cy="15" r="4"/><path d="M12 15h6"/></svg>
+        <h3>연결</h3><small>AI·데이터를 붙입니다</small></div>
+      <div class="phase"><span class="pn">06</span>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 22V6M9 12l6-6 6 6"/><path d="M5 24h20"/></svg>
+        <h3>배포</h3><small>입주를 시작합니다</small></div>
+      <div class="phase"><span class="pn">07</span>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 4l10 5v7c0 6-4 9-10 11C9 25 5 22 5 16V9z"/></svg>
+        <h3>운영</h3><small>계속 돌봅니다</small></div>
+    </div>
+    <div class="phase-legend r">
+      <b><i class="sw-done"></i>6월에 진행한 단계</b>
+      <b><i class="sw-todo"></i>남아 있는 단계</b>
+      <span>바이브코딩은 첫 결과를 만든 뒤 <strong>확인 · 수정 · 연결</strong>을 반복하는 과정입니다.</span>
     </div>
   </div>
-  <div class="foot"><span>수준을 먼저 정하면, 필요한 투입과 기간이 결정됩니다.</span><span class="brand">AI디자인랩</span></div>
+  <div class="act-foot"><span>첫 결과가 빨리 나오는 것과 건물이 완성되는 것은 다른 이야기입니다.</span><b>AI디자인랩</b></div>
 </section>
 
-<!-- 07 -->
-<section class="slide dark" data-title="9~12월 운영계획">
-  <div class="head"><span class="kicker">이후 교육 운영계획</span><span class="page">07 / 09</span></div>
-  <div class="content">
-    <h2>9~11월은 매월<br><span class="teal">완료형 사례 1건</span>을 확인합니다.</h2>
-    <div class="timeline">
-      <div class="month b"><span class="m">9월</span><h3>데이터</h3><p>입력·저장·검색·재활용이 끝까지 작동하는 대표사례</p></div>
-      <div class="month b"><span class="m">10월</span><h3>외부 연결</h3><p>AI·메일·파일·기존 기능이 연결된 대표사례</p></div>
-      <div class="month b"><span class="m">11월</span><h3>공유·운영</h3><p>여러 사용자의 권한·보안·오류 대응까지 갖춘 대표사례</p></div>
-      <div class="month b"><span class="m">12월</span><h3>전체 마무리</h3><p>8~11월 핵심을 연결해 적용 경험과 다음 방향을 정리</p></div>
-    </div>
-    <div class="trackband b">
-      <div class="tcol"><h3>본부장급</h3><p class="role">사례를 보고 적용 가능성을 판단</p>
-        <div class="steps"><b>대표사례 시연</b><i>›</i><b>작동 구조 이해</b><i>›</i><b>본부 적용 판단</b></div></div>
-      <div class="tcol"><h3>실장급</h3><p class="role">본인 업무의 개선과제를 직접 실행</p>
-        <div class="steps"><b>수준진단</b><i>›</i><b>사례교육</b><i>›</i><b>개별 과제</b><i>›</i><b>1:1 지원</b></div></div>
-    </div>
-  </div>
-  <div class="foot"><span>실행 지원 · AI디자인랩 · ACE · AI링커</span><span class="brand">AI디자인랩</span></div>
-</section>
-
-<!-- 08 -->
-<section class="slide" data-title="본부장 요청사항">
-  <div class="head"><span class="kicker">본부장님께 요청드립니다</span><span class="page">08 / 09</span></div>
-  <div class="content ask">
-    <div class="askbox">
-      <span class="lbl">REQUEST</span>
-      <h3>본부에서 <span class="teal">개선과제 1건</span>을<br>지정해 주십시오.</h3>
-      <div class="askitem b"><b>무엇을</b><span>본부 내 반복업무 중 개선이 필요한 업무 1건</span></div>
-      <div class="askitem b"><b>언제까지</b><span>9월 첫째 주 · 실장급 과제교육 착수 전</span></div>
-      <div class="askitem b"><b>지원</b><span>과제 구체화와 제작은 AI디자인랩·ACE가 담당</span></div>
-    </div>
-    <div class="criteria b">
-      <span class="lbl">선정 기준 — 이런 업무가 적합합니다</span>
+<!-- ═══════════ 08 · 시연 영상 ② ═══════════ -->
+<section class="act" data-name="시연 ②" aria-labelledby="t8">
+  <div class="act-top"><span>시연 · 4단계 이후</span><span class="seq">08 / 12</span></div>
+  <div class="act-body reel">
+    <!--
+      ▶ 영상 삽입 방법
+      예) <source src="videos/04-connect.mp4" type="video/mp4">
+    -->
+    <figure class="reel-frame r" data-slot>
+      <video controls playsinline preload="metadata">
+        <source src="" type="video/mp4">
+      </video>
+      <div class="reel-empty">
+        <svg class="slot-icon" viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="28"/><path d="M16 9.5l10 5.5-10 5.5z" stroke-linejoin="round"/>
+        </svg>
+        <h3>수정 · 연결 과정 시연 영상</h3>
+        <p>튜터를 실제 AI에 연결하고, 학습 기록이 저장되는 데까지의 과정을 담습니다.
+          <code>&lt;source src=""&gt;</code> 에 영상 경로를 넣으면 이 안내 대신 영상이 재생됩니다.</p>
+      </div>
+    </figure>
+    <div class="reel-note r">
+      <h2 id="t8">골조 위에<br><span class="accent">배관을 넣는 단계</span>입니다.</h2>
       <ul>
-        <li>매주·매월 <strong>반복</strong>되는 업무</li>
-        <li>양식과 절차가 <strong>정해져</strong> 있는 업무</li>
-        <li>이미 <strong>자료가 쌓여</strong> 있는 업무</li>
-      </ul>
-      <ul style="margin-top:26px;border-top:1px solid var(--line);padding-top:22px">
-        <li style="color:var(--red)">판단 근거가 남지 않으면 안 되는 업무는 제외</li>
-        <li style="color:var(--red)">대외 제출·계약·안전 관련 최종본은 제외</li>
+        <li>튜터 입력창을 실제 AI에 연결</li>
+        <li>학습 기록을 저장소에 남김</li>
+        <li>외신 기사를 매일 자동으로 가져옴</li>
+        <li>고쳐서 다시 확인 · 반복</li>
       </ul>
     </div>
   </div>
-  <div class="foot"><span>지정해 주신 과제는 9~11월 대표사례로 이어집니다.</span><span class="brand">AI디자인랩</span></div>
+  <div class="act-foot"><span>여기서부터는 시간과 비용이 실제로 들어갑니다. 그래서 판단이 필요합니다.</span><b>AI디자인랩</b></div>
 </section>
 
-<!-- 09 -->
-<section class="slide dark" data-title="마무리">
-  <div class="head"><span class="kicker">오늘의 정리</span><span class="page">09 / 09</span></div>
-  <div class="content close">
-    <h2>6월 영어 학습기는<br><span class="teal">첫 번째 버전</span>이었습니다.</h2>
-    <div class="takeaways">
-      <div class="take b"><b>01</b><span>일부 기능은 바로 작동했고, 일부는 추가 연결이 필요했습니다.</span></div>
-      <div class="take b"><b>02</b><span>바이브코딩은 첫 결과를 만든 뒤 확인·수정·연결하는 과정입니다.</span></div>
-      <div class="take b"><b>03</b><span>어느 수준까지 쓸 것인지 정하는 것이 본부장의 판단 영역입니다.</span></div>
+<!-- ═══════════ 09 · 어떤 건물을 지을 것인가 ═══════════ -->
+<section class="act" data-name="건물 종류" aria-labelledby="t9">
+  <div class="act-top"><span>목적에 따라 지을 건물이 다릅니다</span><span class="seq">09 / 12</span></div>
+  <div class="act-body">
+    <h2 class="title r" id="t9">모든 결과물을<br><span class="thin">상업용 빌딩으로 지을 필요는 없습니다.</span></h2>
+    <div class="typology r">
+      <div class="typo here">
+        <div class="typo-art"><svg viewBox="0 0 110 80" fill="none" stroke="currentColor" stroke-width="1.4" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <path d="M22 78V42l33-20 33 20v36" /><path d="M14 44L55 18l41 26"/><path d="M46 78V60h18v18"/><path d="M6 78h98"/>
+        </svg></div>
+        <span class="tn">01</span>
+        <h3>모델하우스<em>시제품</em></h3>
+        <p>원하는 화면과 사용 방법을 빠르게 확인합니다.</p>
+        <span class="need">6월 결과물이 여기 있습니다</span>
+      </div>
+      <div class="typo">
+        <div class="typo-art"><svg viewBox="0 0 110 80" fill="none" stroke="currentColor" stroke-width="1.4" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <path d="M18 78V34h74v44"/><path d="M12 36l43-14 43 14"/><path d="M36 78V52h18v26M70 52h14v14H70z"/><path d="M6 78h98"/>
+        </svg></div>
+        <span class="tn">02</span>
+        <h3>창고<em>개인용 도구</em></h3>
+        <p>본인 PC에서 쓰고 기록이 간단히 남습니다.</p>
+        <span class="need">저장 기능 추가</span>
+      </div>
+      <div class="typo">
+        <div class="typo-art"><svg viewBox="0 0 110 80" fill="none" stroke="currentColor" stroke-width="1.4" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <rect x="22" y="20" width="66" height="58"/><path d="M22 36h66M22 52h66M22 66h66M44 20v58M66 20v58"/><path d="M48 66h14v12H48z"/><path d="M6 78h98"/>
+        </svg></div>
+        <span class="tn">03</span>
+        <h3>사무동<em>공유용 도구</em></h3>
+        <p>여러 사람이 접속하고 각자 기록을 관리합니다.</p>
+        <span class="need">배포 · 로그인 · 데이터 저장</span>
+      </div>
+      <div class="typo">
+        <div class="typo-art"><svg viewBox="0 0 110 80" fill="none" stroke="currentColor" stroke-width="1.4" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <rect x="14" y="30" width="34" height="48"/><rect x="54" y="8" width="42" height="70"/>
+          <path d="M14 44h34M14 58h34M54 24h42M54 40h42M54 56h42M75 8v70M31 30v48"/><path d="M6 78h98"/>
+        </svg></div>
+        <span class="tn">04</span>
+        <h3>상업 빌딩<em>운영 서비스</em></h3>
+        <p>최신 콘텐츠와 사용자 기록을 안정적으로 제공합니다.</p>
+        <span class="need">보안 · 비용 · 품질 · 유지관리</span>
+      </div>
     </div>
-    <p class="last b">본부 개선과제 1건, <strong>9월 첫째 주까지</strong> 회신 부탁드립니다.<br>다음 교육 · 9월 — 데이터가 남고 다시 쓰이는 대표사례</p>
+    <p class="lede r" style="max-width:70ch">어느 건물을 지을지 먼저 정하면,
+      필요한 투입과 기간이 그때 결정됩니다. <span class="accent">이 판단이 본부장님의 영역</span>입니다.</p>
   </div>
-  <div class="foot"><span>워크이노베이션센터 · AI디자인랩</span><span class="brand">AI디자인랩</span></div>
+  <div class="act-foot"><span>모델하우스를 상업 빌딩이라 부르지 않는 것, 그것이 오늘의 핵심입니다.</span><b>AI디자인랩</b></div>
+</section>
+
+<!-- ═══════════ 10 · 공사 일정 ═══════════ -->
+<section class="act light" data-name="공사 일정" aria-labelledby="t10">
+  <div class="act-top"><span>이후 교육 운영계획</span><span class="seq">10 / 12</span></div>
+  <div class="act-body">
+    <h2 class="title r" id="t10">9~11월은 매월<br><span class="accent">준공된 건물 한 채</span>씩 보여드립니다.</h2>
+    <div class="schedule r">
+      <div class="mon"><span class="mm">9월</span><h3>창고</h3><p>입력 · 저장 · 검색 · 재활용이 끝까지 작동하는 대표사례</p></div>
+      <div class="mon"><span class="mm">10월</span><h3>배관 · 전기</h3><p>AI · 메일 · 파일 · 기존 기능이 연결된 대표사례</p></div>
+      <div class="mon"><span class="mm">11월</span><h3>출입 통제 · 관리</h3><p>여러 사용자의 권한 · 보안 · 오류 대응까지 갖춘 대표사례</p></div>
+      <div class="mon"><span class="mm">12월</span><h3>준공</h3><p>8~11월을 연결해 적용 경험과 다음 방향을 정리</p></div>
+    </div>
+    <div class="tracks r">
+      <div class="track">
+        <h3>본부장급</h3><p class="who">지어진 건물을 보고 본부 적용 가능성을 판단합니다</p>
+        <div class="flow"><b>대표사례 시연</b><s>›</s><b>구조 이해</b><s>›</s><b>본부 적용 판단</b></div>
+      </div>
+      <div class="track">
+        <h3>실장급</h3><p class="who">본인 업무의 개선과제를 직접 지어 봅니다</p>
+        <div class="flow"><b>수준 진단</b><s>›</s><b>사례 교육</b><s>›</s><b>개별 과제</b><s>›</s><b>1:1 지원</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="act-foot"><span>실행 지원 · AI디자인랩 · ACE · AI링커</span><b>AI디자인랩</b></div>
+</section>
+
+<!-- ═══════════ 11 · 착공 의뢰 ═══════════ -->
+<section class="act" data-name="착공 의뢰" aria-labelledby="t11">
+  <div class="act-top"><span>본부장님께 요청드립니다</span><span class="seq">11 / 12</span></div>
+  <div class="act-body request">
+    <div class="ask">
+      <h2 class="r" id="t11">본부에서 지을 건물<br><span class="accent">한 채</span>를 정해 주십시오.</h2>
+      <ul class="ask-list r">
+        <li><b>무엇을</b><span>본부 내 반복업무 중 개선이 필요한 업무 1건</span></li>
+        <li><b>언제까지</b><span>9월 첫째 주 · 실장급 과제교육 착수 전</span></li>
+        <li><b>지원</b><span>설계와 시공은 AI디자인랩 · ACE가 담당합니다</span></li>
+      </ul>
+    </div>
+    <div class="gate r">
+      <h3>부지 선정 기준</h3>
+      <ul>
+        <li class="fit"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg><span>매주 · 매월 <strong>반복</strong>되는 업무</span></li>
+        <li class="fit"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg><span>양식과 절차가 <strong>정해져</strong> 있는 업무</span></li>
+        <li class="fit"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg><span>이미 <strong>자료가 쌓여</strong> 있는 업무</span></li>
+      </ul>
+      <ul class="split">
+        <li class="out"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg><span>판단 근거가 반드시 남아야 하는 업무는 제외</span></li>
+        <li class="out"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg><span>대외 제출 · 계약 · 안전 관련 최종본은 제외</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="act-foot"><span>지정해 주신 과제는 9~11월 대표사례로 이어집니다.</span><b>AI디자인랩</b></div>
+</section>
+
+<!-- ═══════════ 12 · 마무리 ═══════════ -->
+<section class="act" data-name="마무리" aria-labelledby="t12">
+  <div class="act-top"><span>오늘의 정리</span><span class="seq">12 / 12</span></div>
+  <div class="act-body closing">
+    <h2 class="display r" id="t12">6월에 지은 것은<br><span class="accent">모델하우스</span>였습니다.</h2>
+    <ul class="keys r">
+      <li><b>01</b><span>외관은 완성되었고, 골조는 절반이며, 나머지 네 개 층은 아직 도면입니다.</span></li>
+      <li><b>02</b><span>바이브코딩은 조감도를 빠르게 얻은 뒤, 확인 · 수정 · 연결을 반복하는 과정입니다.</span></li>
+      <li><b>03</b><span>어떤 건물까지 지을 것인지 정하는 일이 본부장님의 판단 영역입니다.</span></li>
+    </ul>
+    <p class="sendoff r">본부 개선과제 1건, <strong>9월 첫째 주까지</strong> 회신 부탁드립니다.<br>
+      다음 교육 · 9월 — 자료가 남고 다시 쓰이는 <strong>창고</strong>를 지어 보여드립니다.</p>
+  </div>
+  <div class="act-foot"><b>워크이노베이션센터 · AI디자인랩</b><span>2026. 08</span></div>
 </section>
 
 </main>
-<div class="controls"><button id="prev" aria-label="이전">‹</button><button id="next" aria-label="다음">›</button></div>
+
 <script>
-(()=>{
-const deck=document.getElementById('deck');
-const slides=[...document.querySelectorAll('.slide')];
-let i=0,step=0;
-function builds(n){return [...slides[n].querySelectorAll('.b')]}
-function scale(){const s=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform=`translate(-50%,-50%) scale(${s})`}
-function render(){slides.forEach((s,x)=>s.classList.toggle('active',x===i));builds(i).forEach((el,x)=>el.classList.toggle('on',x<step))}
-function show(n,full){i=Math.max(0,Math.min(slides.length-1,n));step=full?builds(i).length:0;render()}
-function next(){const b=builds(i);if(step<b.length){step++;render();return}if(i<slides.length-1)show(i+1,false)}
-function prev(){if(step>0){step--;render();return}if(i>0)show(i-1,true)}
-addEventListener('resize',scale);
-addEventListener('keydown',e=>{
-  const k=e.key;
-  if(['ArrowRight','ArrowDown','PageDown',' '].includes(k)){e.preventDefault();next()}
-  else if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();prev()}
-  else if(k==='Home'){show(0,false)}
-  else if(k==='End'){show(slides.length-1,true)}
-  else if(k==='f'||k==='F'){if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}else{document.exitFullscreen()}}
-});
-document.getElementById('next').onclick=next;
-document.getElementById('prev').onclick=prev;
-let tx=0;
-addEventListener('touchstart',e=>tx=e.changedTouches[0].screenX,{passive:true});
-addEventListener('touchend',e=>{const d=e.changedTouches[0].screenX-tx;if(Math.abs(d)>60)(d<0?next:prev)()},{passive:true});
-// iframe fallback
-(()=>{const w=document.getElementById('framewrap'),f=document.getElementById('demoFrame');let ok=false;
- f.addEventListener('load',()=>{ok=true});
- f.addEventListener('error',()=>w.classList.add('failed'));
- setTimeout(()=>{if(!ok)w.classList.add('failed')},4000);})();
-scale();show(0,false);
+(() => {
+  const stage = document.getElementById('stage');
+  const acts  = [...document.querySelectorAll('.act')];
+  const rail  = document.getElementById('rail');
+  const ticksBox = document.getElementById('railTicks');
+  const prevB = document.getElementById('prev');
+  const nextB = document.getElementById('next');
+  let current = 0;
+
+  /* 목차 레일 */
+  acts.forEach((act, i) => {
+    const a = document.createElement('a');
+    a.href = '#';
+    a.innerHTML = `<span class="name">${act.dataset.name}</span><span class="tick"></span>`;
+    a.addEventListener('click', e => { e.preventDefault(); go(i); });
+    ticksBox.appendChild(a);
+  });
+  const ticks = [...ticksBox.querySelectorAll('a')];
+
+  function go(i) {
+    current = Math.max(0, Math.min(acts.length - 1, i));
+    acts[current].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* 현재 장 추적 — 진입 연출, 레일, 밝기에 따른 UI 반전 */
+  const seen = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('seen'); });
+  }, { threshold: 0.18 });
+  acts.forEach(a => seen.observe(a));
+
+  const active = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      current = acts.indexOf(e.target);
+      ticks.forEach((t, i) => t.setAttribute('aria-current', i === current ? 'true' : 'false'));
+      const light = e.target.classList.contains('light');
+      rail.classList.toggle('on-light', light);
+      prevB.disabled = current === 0;
+      nextB.disabled = current === acts.length - 1;
+    });
+  }, { threshold: 0.55 });
+  acts.forEach(a => active.observe(a));
+
+  /* 발표용 키보드 조작 */
+  prevB.addEventListener('click', () => go(current - 1));
+  nextB.addEventListener('click', () => go(current + 1));
+  addEventListener('keydown', e => {
+    if (e.target.matches('input, textarea, video')) return;
+    const k = e.key;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(k)) { e.preventDefault(); go(current + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(k))      { e.preventDefault(); go(current - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End')  { e.preventDefault(); go(acts.length - 1); }
+    else if (k === 'f' || k === 'F') {
+      document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+    }
+  });
+
+  /* 영상 슬롯 — 경로가 비어 있으면 안내 화면을 대신 보여줍니다 */
+  document.querySelectorAll('[data-slot]').forEach(slot => {
+    const media = slot.querySelector('video, iframe');
+    const src   = media?.tagName === 'VIDEO'
+      ? media.querySelector('source')?.getAttribute('src')
+      : media?.getAttribute('src');
+    const empty = !src || !src.trim();
+    slot.dataset.empty = String(empty);
+    if (!empty && media.tagName === 'VIDEO') {
+      media.addEventListener('error', () => { slot.dataset.empty = 'true'; }, true);
+    }
+  });
 })();
 </script>
 </body>
